@@ -14,9 +14,9 @@ if(!empty($birtdayPerson))
         Wishing you the happiest of birthdays filled with joy, laughter, and wonderful memories! May this special day bring you everything your heart desires and more. Cheers to another amazing year ahead! 🎈🥳
         
         Best wishes,
-        Vishal Baste",'🎉 Happy Birthday,',$person->email_id ?? null);
-        $Brodecast->sendSMS("",$person->contact_no ?? null);
-        $Brodecast->sendWhatsapp("",$person->contact_no ?? null);
-        $Brodecast->sendTelegram("",$person->contact_no ?? null);
+        Vishal Baste",'🎉 Happy Birthday,',$person['email_id'] ?? null);
+        $Brodecast->sendSMS("",$person['contact_no'] ?? null);
+        $Brodecast->sendWhatsapp("",$person['contact_no'] ?? null);
+        $Brodecast->sendTelegram("",$person['contact_no'] ?? null);
     }
 }

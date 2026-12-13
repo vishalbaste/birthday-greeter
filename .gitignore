@@ -1,1 +1,3 @@
-token/credentials.json
+/vendor/
+.env
+/token/credentials.json

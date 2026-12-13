@@ -7,7 +7,7 @@ $db=new DB();
 
 $result = $db->rawQuery("SELECT COUNT(*) as tableCount FROM information_schema.tables WHERE table_schema = 'birthdaygreeter' AND table_name = 'tbl_contacts';");
 
-if(!isset($result[0]['tableCount']) && $result[0]['tableCount'] == 0)
+if(empty($result[0]['tableCount']))
     $db->rawQuery("CREATE TABLE `birthdaygreeter`.`tbl_contacts` ( `id` BIGINT(16) NOT NULL AUTO_INCREMENT , `first_name` TEXT NULL DEFAULT NULL , `middle_name` TEXT NULL DEFAULT NULL , `last_name` TEXT NULL DEFAULT NULL , `contact_no` VARCHAR(255) NOT NULL , `email_id` TEXT NULL DEFAULT NULL , `birthday` DATE NULL DEFAULT NULL , `is_delete` ENUM('0','1') NOT NULL DEFAULT '0' , PRIMARY KEY (`id`)) ENGINE = InnoDB;");
 
 $google =new Google(function($authUrl,$baseUrl)

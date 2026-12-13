@@ -4,10 +4,12 @@ class DB
     public $db;
     public $error;
     private $lastQuery;
-    const HOST = '127.0.0.1';
-    const DBNAME = 'birthdaygreeter';
-    const USER = 'root';
-    const PASS = 'REMOVED_SECRET';
+    // Connection settings come from environment variables (see README).
+    private static function env($key, $default = '')
+    {
+        $value = getenv($key);
+        return ($value === false) ? $default : $value;
+    }
 
     public function __construct()
     {
@@ -15,7 +17,11 @@ class DB
 
         try
         {
-            $this->db =new PDO("mysql:host=".self::HOST.";dbname=".self::DBNAME,self::USER,self::PASS);
+            $this->db = new PDO(
+                "mysql:host=".self::env('DB_HOST', '127.0.0.1').";dbname=".self::env('DB_NAME', 'birthdaygreeter').";charset=utf8mb4",
+                self::env('DB_USER', 'root'),
+                self::env('DB_PASS')
+            );
             $this->db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
             $this->db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         }

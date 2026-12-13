@@ -14,13 +14,13 @@
 //     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 //     $mail->Port = 587;
 
-//     $mail->Username = 'vishalbaste726@gmail.com'; // YOUR gmail email
-//     $mail->Password = 'REMOVED_SECRET'; // YOUR gmail password
+//     $mail->Username = getenv('SMTP_USER'); // Gmail address
+//     $mail->Password = getenv('SMTP_PASS'); // Gmail App Password, never your account password
 
 //     // Sender and recipient settings
-//     $mail->setFrom('vishalbaste726@gmail.com', 'Vishal Baste');
-//     $mail->addAddress('vishalbaste020@example.com', 'Vishal');
-//     $mail->addReplyTo('vishalbaste726@gmail.com', 'Vishal Baste'); // to set the reply to
+//     $mail->setFrom(getenv('SMTP_USER'), 'Birthday Greeter');
+//     $mail->addAddress($recipientEmail, $recipientName);
+//     $mail->addReplyTo(getenv('SMTP_USER'), 'Birthday Greeter');
 
 //     // Setting the email content
 //     $mail->IsHTML(true);
